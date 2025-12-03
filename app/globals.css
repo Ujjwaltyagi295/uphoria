@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css?family=Instrument+Serif:ital,wght@0,400;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cossette+Titre:wght@400;700&display=swap");
+@import "tailwindcss";
+
+
+@font-face {
+  font-family: "FK Screamer";
+  font-weight: 300;
+  src: url("/fonts/fk-screamer.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Cosette";
+
+  src: url("https://fonts.googleapis.com/css2?family=Cossette+Titre:wght@400;700&display=swap") format("truetype");
+}
+
+@font-face {
+  font-family: "PP Monumented";
+  font-weight: 300;
+  src: url("/fonts/MonumentExtended-Regular.otf") format("truetype");
+}
+
+
+
+body {
+  font-family: "PP Neue Montreal", system-ui, sans-serif;
+}
+.font-Cosette {
+  font-family: "Cosette";
+}
+.font-screamer {
+  font-family: "FK Screamer";
+}
+.font-monumented {
+  font-family: "PP Monumented";
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+:root {
+  --uphoria: 255,45,138; 
+  --uphoria-bright: 255,111,179;
+}
+:root {
+  --uphoria-hex: #ff2d8a;
+  --uphoria-bright-hex: #ff6fb3;
+}
+.text-uphoria { color: var(--uphoria-hex) !important; }
+.text-uphoria-bright { color: var(--uphoria-bright-hex) !important; }
+.bg-uphoria { background-color: var(--uphoria-hex) !important; }
+.bg-uphoria-bright { background-color: var(--uphoria-bright-hex) !important; }
+.border-uphoria { border-color: var(--uphoria-hex) !important; }
+.fill-uphoria { fill: var(--uphoria-hex) !important; }
+
+.bg-uphoria\/5 { background-color: rgba(var(--uphoria),0.05) !important; }
+.bg-uphoria\/10 { background-color: rgba(var(--uphoria),0.10) !important; }
+.bg-uphoria\/20 { background-color: rgba(var(--uphoria),0.20) !important; }
+.bg-uphoria\/40 { background-color: rgba(var(--uphoria),0.40) !important; }
+.bg-uphoria\/50 { background-color: rgba(var(--uphoria),0.50) !important; }
+.border-uphoria\/20 { border-color: rgba(var(--uphoria),0.20) !important; }
+.text-uphoria\/50 { color: rgba(var(--uphoria),0.5) !important; }
+
+.via-uphoria\/40 {
+  background-image: linear-gradient(to bottom, transparent, rgba(var(--uphoria),0.4), transparent) !important;
+}
+.from-uphoria { background-image: linear-gradient(to bottom, rgba(var(--uphoria),1), rgba(var(--uphoria),0)) !important; }
+.to-uphoria { background-image: linear-gradient(to bottom, rgba(var(--uphoria),0), rgba(var(--uphoria),1)) !important; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #050505;
+    --foreground: #f7f7f7;
+  }
+  .bg-uphoria { background-color: rgba(var(--uphoria),1) !important; }
+}
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.intro h1,
+.services h1,
+.outro h1 {
+  color: var(--tone-500);
+}
+
+section h1 .block-line-wrapper,
+section p .block-line-wrapper {
+  margin: 0 auto;
+}
+
+.block-line-wrapper {
+  position: relative;
+  width: max-content;
+  display: block;
+}
+
+.block-line {
+  position: relative;
+  display: block;
+}
+
+.block-revealer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 101%;
+  height: 101%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 1;
+}
+
+

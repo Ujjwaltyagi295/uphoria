@@ -1,107 +1,91 @@
 "use client"
-import { useRef, useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Heart } from "lucide-react";
+import {
+  BookOpenText,
+  Camera,
+  Drama,
+  Footprints,
+  Gamepad2,
+  LucideIcon,
+  Music4,
+  Palette,
+  Shirt,
+  Telescope,
+} from "lucide-react";
+import { CATEGORIES as BASE_CATEGORIES, Category } from "@/utils/eventsData";
 
-import { 
-  Music4,       
-  Palette,      
-  Footprints,  
-  Shirt,        
-  Drama,        
-  Gamepad2,     
-  BookOpenText, 
-  Camera,       
-  Telescope     
-} from 'lucide-react';
+type CategoryWithIcon = Category & { icon: LucideIcon };
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  music: Music4,
+  art: Palette,
+  dance: Footprints,
+  fashion: Shirt,
+  drama: Drama,
+  gaming: Gamepad2,
+  literary: BookOpenText,
+  photography: Camera,
+  astronomy: Telescope,
+};
 
-import { ArrowUpRight, LucideIcon } from 'lucide-react';
+const CATEGORIES: CategoryWithIcon[] = BASE_CATEGORIES.map((category) => ({
+  ...category,
+  icon: CATEGORY_ICONS[category.slug] ?? Music4,
+}));
 
-interface Category {
-  id: string;
-  name: string;
-  slug: string;
-  icon: LucideIcon;
-  description: string;
-}
-
-export const EventCard = ({ category }: { category: Category }) => {
+export const EventCard = ({ category }: { category: CategoryWithIcon }) => {
   const IconComponent = category.icon;
 
   return (
-    <div className="group relative flex-shrink-0 w-[300px] h-[450px] cursor-pointer rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-2 bg-black">
-      
-      {/* 1. BACKGROUND & HOVER EFFECT */}
-      {/* Default: Black. Hover: White background. */}
-      <div className="absolute inset-0 border border-white/10 transition-colors duration-500 group-hover:bg-white group-hover:border-transparent z-0">
-        
-        {/* 2. THE GIANT CENTRAL ICON */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          {/* Default: White. Hover: Deep Rose Red (The "Love" Accent) */}
-          <div className="text-white transition-all duration-500 group-hover:text-rose-600 opacity-90 group-hover:scale-110 group-hover:opacity-100">
-            <IconComponent size={180} strokeWidth={0.8} />
-          </div>
+    <Link
+      href={`/events/${category.slug}`}
+      className="group block relative flex-shrink-0 w-[300px] h-[450px] cursor-pointer rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-2 bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+    >
+      <div className="absolute inset-0 border border-white/10 transition-colors duration-500 group-hover:bg-white group-hover:border-transparent z-0" />
+
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="text-white transition-all duration-500 group-hover:text-rose-600 opacity-90 group-hover:scale-110 group-hover:opacity-100">
+          <IconComponent size={180} strokeWidth={0.8} />
         </div>
       </div>
 
-      {/* 3. CONTENT OVERLAY */}
-      <div className="absolute inset-0 p-8 flex flex-col justify-between z-10 pointer-events-none">
-        
-        {/* Top: Header with Heart Accent */}
+      <div className="absolute inset-0 p-8 flex flex-col justify-between z-10">
         <div className="flex justify-between items-start">
-          {/* Serif Font for the number adds a "Classy/Editorial" touch */}
           <span className="text-xl font-serif italic text-zinc-500 transition-colors duration-500 group-hover:text-rose-400/60">
             0{category.id}
           </span>
-
-          {/* THE LOVE ELEMENT: A Heart that fills on hover */}
           <div className="w-10 h-10 flex items-center justify-center">
-            <Heart 
-              className="text-white transition-all duration-500 group-hover:text-rose-600 group-hover:fill-rose-600" 
-              size={24} 
+            <Heart
+              className="text-white transition-all duration-500 group-hover:text-rose-600 group-hover:fill-rose-600"
+              size={24}
               strokeWidth={1.5}
             />
           </div>
         </div>
 
-        {/* Bottom: Title & Desc */}
         <div>
-           {/* Visual Separator: White -> Rose */}
           <div className="w-8 h-[2px] bg-white mb-6 transition-colors duration-500 group-hover:bg-rose-600" />
-          
-          {/* Title */}
+
           <h3 className="text-4xl font-bold text-white mb-2 tracking-tight transition-colors duration-500 group-hover:text-rose-950">
             {category.name}
           </h3>
-          
-          {/* Description */}
+
           <div className="overflow-hidden transition-all duration-500 max-h-0 opacity-0 group-hover:max-h-24 group-hover:opacity-100">
             <p className="text-base text-zinc-600 font-medium leading-relaxed pt-2">
               {category.description}
             </p>
           </div>
-          
-          {/* "View Dates" Link that appears on hover */}
+
           <div className="flex items-center gap-2 mt-4 opacity-0 transform translate-y-4 transition-all duration-500 delay-75 group-hover:opacity-100 group-hover:translate-y-0">
             <span className="text-sm font-semibold uppercase tracking-widest text-rose-600">Explore</span>
             <ArrowUpRight className="text-rose-600 w-4 h-4" />
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
-
-export const CATEGORIES = [
-  { id: '1', name: 'Music', slug: 'music', icon: Music4, description: 'Romantic gigs and acoustic nights.' },
-  { id: '2', name: 'Art', slug: 'art', icon: Palette, description: 'Couples workshops and gallery walks.' },
-  { id: '3', name: 'Dance', slug: 'dance', icon: Footprints, description: 'Salsa nights and ballroom dancing.' },
-  { id: '4', name: 'Fashion', slug: 'fashion', icon: Shirt, description: 'Style events for the power couple.' },
-  { id: '5', name: 'Drama', slug: 'drama', icon: Drama, description: 'Theater dates and opera nights.' },
-  { id: '6', name: 'Gaming', slug: 'gaming', icon: Gamepad2, description: 'Co-op challenges and arcade dates.' },
-  { id: '7', name: 'Literary', slug: 'literary', icon: BookOpenText, description: 'Poetry readings and book launches.' },
-  { id: '8', name: 'Photography', slug: 'photography', icon: Camera, description: 'Capture memories together.' },
-  { id: '9', name: 'Astronomy', slug: 'astronomy', icon: Telescope, description: 'Stargazing under the night sky.' }
-];
 
 export const EventCarousel = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -139,7 +123,7 @@ export const EventCarousel = () => {
   };
 
   return (
-    <div className="w-full relative mt-[15rem]">
+    <div className="w-full relative mt-[15rem] scroll-mt-[120px] md:scroll-mt-[200px]">
       {/* Header with Love Theme */}
       <div className="flex items-end justify-between px-4 mb-12 md:px-8">
         <div>
